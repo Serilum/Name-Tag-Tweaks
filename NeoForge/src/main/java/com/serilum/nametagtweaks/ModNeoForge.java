@@ -1,7 +1,7 @@
 package com.serilum.nametagtweaks;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.nametagtweaks.neoforge.config.IntegrateNeoForgeConfig;
 import com.serilum.nametagtweaks.neoforge.events.NeoForgeNameTagEvent;
 import com.serilum.nametagtweaks.util.Reference;

@@ -1,8 +1,8 @@
 package com.serilum.nametagtweaks;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
-import com.natamus.collective.fabric.callbacks.CollectiveEntityEvents;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
+import com.serilum.collective.fabric.callbacks.CollectiveEntityEvents;
 import com.serilum.nametagtweaks.cmds.NametagCommand;
 import com.serilum.nametagtweaks.config.ConfigHandler;
 import com.serilum.nametagtweaks.events.NameTagEvent;

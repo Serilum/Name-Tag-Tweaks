@@ -1,6 +1,6 @@
 package com.serilum.nametagtweaks.config;
 
-import com.natamus.collective.config.DuskConfig;
+import com.serilum.collective.config.DuskConfig;
 import com.serilum.nametagtweaks.util.Reference;
 
 import java.util.Arrays;

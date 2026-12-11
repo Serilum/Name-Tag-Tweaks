@@ -1,15 +1,14 @@
 package com.serilum.nametagtweaks.cmds;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
-import com.natamus.collective.functions.MessageFunctions;
+import com.serilum.collective.functions.MessageFunctions;
 import com.serilum.nametagtweaks.config.ConfigHandler;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -18,14 +17,18 @@ import net.minecraft.world.item.Items;
 public class NametagCommand {
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 		dispatcher.register(Commands.literal("nametag")
-			.requires((iCommandSender) -> iCommandSender.getEntity() instanceof ServerPlayer)
 			.executes((command) -> {
 				MessageFunctions.sendTranslatableMessage(command.getSource(), "collective.nametagtweaks.message.usagenametagname", ChatFormatting.DARK_GREEN);
 				return 1;
 			})
-			.then(Commands.argument("name", StringArgumentType.word())
+			.then(Commands.argument("name", StringArgument.word())
 			.executes((command) -> {
-				Player player = command.getSource().getPlayerOrException();
+				CommandSourceStack source = command.getSource();
+				Player player = source.getPlayer();
+				if (player == null) {
+					MessageFunctions.sendTranslatableMessage(source, "collective.shared.message.playeronly", ChatFormatting.RED);
+					return 0;
+				}
 				
 				ItemStack nametagstack;
 				if (player.getItemInHand(InteractionHand.MAIN_HAND).getItem().equals(Items.NAME_TAG)) {
@@ -39,7 +42,7 @@ public class NametagCommand {
 					return 1;
 				}
 				
-				String name = StringArgumentType.getString(command, "name");
+				String name = StringArgument.getString(command, "name");
 				if (ConfigHandler.nameTagCommandReplaceUnderscoresWithSpaces) {
 					name = name.replace("_", " ");
 				}

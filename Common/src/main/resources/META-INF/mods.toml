@@ -6,7 +6,7 @@ logoFile="icon.png"
 
 [[mods]]
 modId="nametagtweaks"
-version="4.2"
+version="4.3"
 displayName="Name Tag Tweaks"
 displayURL="https://serilum.com/mod/name-tag-tweaks"
 authors="Serilum"
@@ -22,7 +22,7 @@ If you would like to contribute too, check out https://serilum.com/donate Apprec
 [[dependencies.nametagtweaks]]
     modId="collective"
     mandatory=true
-    versionRange="[9.2,)"
+    versionRange="[9.3,)"
     ordering="NONE"
     side="BOTH"
 

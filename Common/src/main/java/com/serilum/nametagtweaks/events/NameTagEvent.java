@@ -5,6 +5,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.item.ItemStack;
@@ -17,7 +18,11 @@ public class NameTagEvent {
 		if (level.isClientSide) {
 			return;
 		}
-		
+
+		if (entity instanceof ArmorStand) {
+			return;
+		}
+
 		if (entity.hasCustomName()) {
 			if (entity instanceof Slime) {
 				Slime slime = (Slime)entity;
